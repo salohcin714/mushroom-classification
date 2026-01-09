@@ -12,13 +12,12 @@ mushroom-classification/
 │   └── mushroom.csv          # Raw Dataset
 ├── notebooks/
 │   └── analysis.ipynb        # Main analysis and workflow execution
-├── src/
-│   └── mushroom_project/     # Source code package
-│       ├── __init__.py
-│       ├── data.py           # Data loading logic
-│       ├── features.py       # Feature engineering & preprocessing
-│       ├── models.py         # Model definitions & training
-│       └── visualization.py  # Plotting & EDA
+├── helpers/                  # Source code package
+│   ├── __init__.py
+│   ├── data.py               # Data loading logic
+│   ├── features.py           # Feature engineering & preprocessing
+│   ├── models.py             # Model definitions & training
+│   └── visualization.py      # Plotting & EDA
 └── README.md
 ```
 
@@ -35,8 +34,14 @@ mushroom-classification/
 
    This will create a virtual environment and install all dependencies defined in `pyproject.toml`.
 
+   To make the `helpers` package importable from any working directory (including inside `notebooks/`), install the project in editable mode:
+
+   ```bash
+   uv pip install -e .
+   ```
+
 2. **Environment**
-   The project assumes you are running commands from the root or the `notebooks` directory. The notebook automatically adds `src` to the Python path to import the local `mushroom_project` package.
+   The project assumes you are running commands from the root. The helpers package lives at the repository root and is importable without manual `sys.path` tweaks.
 
 ## Usage
 
@@ -51,11 +56,11 @@ mushroom-classification/
 
 ## Modules
 
-### `src.mushroom_project.data`
+### `helpers.data`
 
 Handles ingestion of raw CSV data and initial target variable transformation (converting 'class' column to binary `is_poisonous`).
 
-### `src.mushroom_project.features`
+### `helpers.features`
 
 Encapsulates all data transformation steps:
 
@@ -63,7 +68,7 @@ Encapsulates all data transformation steps:
 - `encode_features`: Applies One-Hot Encoding to categorical features.
 - `apply_smote`: Handles class imbalance in the training set using SMOTE.
 
-### `src.mushroom_project.visualization`
+### `helpers.visualization`
 
 Contains reusable plotting functions to keep the notebook clean:
 
@@ -71,7 +76,7 @@ Contains reusable plotting functions to keep the notebook clean:
 - Dimensionality reduction plots (PCA, t-SNE).
 - Model performance plots (Confusion Matrix, ROC Curve).
 
-### `src.mushroom_project.models`
+### `helpers.models`
 
 Defines the machine learning pipeline:
 
